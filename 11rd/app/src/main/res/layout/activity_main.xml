@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="달팽이 등을 찾아주세요"
+        android:textColor="#000000"
+        android:textSize="25sp"
+        android:textStyle="bold" />
+
+    <!-- 달팽이 몸 위에 고른 등을 겹쳐 놓는다 -->
+    <FrameLayout
+        android:layout_width="320dp"
+        android:layout_height="227dp"
+        android:layout_marginTop="20dp">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/snail" />
+
+        <!-- 물음표 자리에 딱 맞춘 빈 ImageView -->
+        <ImageView
+            android:id="@+id/cover"
+            android:layout_width="238dp"
+            android:layout_height="196dp"
+            android:layout_marginStart="82dp"
+            android:layout_marginTop="4dp"
+            android:scaleType="fitXY" />
+    </FrameLayout>
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- 등 4개 (이미지 버튼) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/shell1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:onClick="onShellClick"
+            android:scaleType="fitCenter"
+            android:src="@drawable/shell1" />
+
+        <ImageButton
+            android:id="@+id/shell2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:onClick="onShellClick"
+            android:scaleType="fitCenter"
+            android:src="@drawable/shell2" />
+
+        <ImageButton
+            android:id="@+id/shell3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:onClick="onShellClick"
+            android:scaleType="fitCenter"
+            android:src="@drawable/shell3" />
+
+        <ImageButton
+            android:id="@+id/shell4"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:onClick="onShellClick"
+            android:scaleType="fitCenter"
+            android:src="@drawable/shell4" />
+    </LinearLayout>
+
+</LinearLayout>
