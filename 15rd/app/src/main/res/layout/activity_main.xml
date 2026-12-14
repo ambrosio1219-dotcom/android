@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    tools:context=".MainActivity">
+
+    <!-- 1. 학년 선택 라디오 그룹 -->
+    <!-- (1) android:orientation="horizontal"
+         · API/문법: RadioGroup(LinearLayout을 상속)의 자식 뷰 배치 방향 속성. horizontal = 가로 방향.
+         · 실행 시 역할: 1·2·3학년 라디오 버튼을 가로 한 줄로 배치하고,
+           같은 그룹 안에서는 하나만 선택되도록(상호 배타) 묶어 준다. -->
+    <RadioGroup
+        android:id="@+id/radioGroupGrade"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/radio1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="1학년" />
+
+        <RadioButton
+            android:id="@+id/radio2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2학년" />
+
+        <RadioButton
+            android:id="@+id/radio3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="3학년" />
+    </RadioGroup>
+
+    <!-- 2. 관심 과목 체크박스 (5개 과목 다중 선택) -->
+    <!-- (2) LinearLayout android:orientation="horizontal" + android:layout_marginTop="8dp"
+         · API/문법: 자식 뷰를 가로로 나열하는 LinearLayout 컨테이너, 위쪽 바깥 여백 8dp.
+         · 실행 시 역할: 안드로이드앱·웹앱·자바스크립트 체크박스 3개를 한 줄에 표시한다.
+           CheckBox는 RadioButton과 달리 각각 독립적으로 동작해 여러 개를 동시에 선택할 수 있다. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <CheckBox
+            android:id="@+id/chkAndroid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="안드로이드앱" />
+
+        <CheckBox
+            android:id="@+id/chkWebApp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="웹앱" />
+
+        <CheckBox
+            android:id="@+id/chkJs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="자바스크립트" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <CheckBox
+            android:id="@+id/chkPython"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="파이썬" />
+
+        <CheckBox
+            android:id="@+id/chkAi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="인공지능" />
+    </LinearLayout>
+
+    <!-- 3. 제출 버튼 및 결과 출력 텍스트 뷰 -->
+    <!-- (3) android:id="@+id/btnSubmit"
+         · API/문법: '@+id/이름'은 R.id 클래스에 새 ID 리소스(R.id.btnSubmit)를 생성·등록한다는 뜻.
+         · 실행 시 역할: 코틀린 코드에서 findViewById(R.id.btnSubmit)로 이 버튼을 찾아
+           클릭 이벤트(setOnClickListener)를 연결할 수 있게 해 준다. -->
+    <Button
+        android:id="@+id/btnSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="설문 제출하기" />
+
+    <TextView
+        android:id="@+id/textResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="제출 결과가 표시됩니다."
+        android:textSize="16sp" />
+</LinearLayout>
